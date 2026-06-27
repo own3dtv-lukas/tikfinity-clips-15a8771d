@@ -1,0 +1,158 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audio-Peak-Clips · 15a8771d</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#0f1115;color:#e7e9ee;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{padding:28px 24px 8px;max-width:1180px;margin:0 auto}
+h1{font-size:21px;font-weight:600;margin:0 0 4px}
+.sub{color:#9aa0ad;font-size:14px}
+.bar{max-width:1180px;margin:14px auto 0;padding:0 24px;display:flex;gap:8px;align-items:center}
+.bar button{background:#1b1e26;border:1px solid #2c303b;color:#cdd2dc;padding:7px 13px;border-radius:8px;cursor:pointer;font-size:13px}
+.bar button.on{background:#2a64c4;border-color:#2a64c4;color:#fff}
+.grid{max-width:1180px;margin:18px auto 60px;padding:0 24px;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+.card{margin:0;background:#161922;border:1px solid #242833;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.vidwrap{background:#000;aspect-ratio:16/9}
+video{width:100%;height:100%;display:block;background:#000}
+figcaption{padding:12px 14px 14px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.tc{font-weight:600;font-variant-numeric:tabular-nums;font-size:16px}
+.rank{font-size:12px;color:#9aa0ad;background:#1f2330;padding:3px 8px;border-radius:20px}
+.meter{height:6px;background:#23272f;border-radius:4px;overflow:hidden}
+.meter span{display:block;height:100%;background:linear-gradient(90deg,#3a7bd5,#e24b4a)}
+.db{font-size:12px;color:#8b919e;margin:7px 0 6px;font-variant-numeric:tabular-nums}
+.top{color:#e24b4a;font-weight:600}
+.cap{margin:0;font-size:14px;color:#d4d8e0}
+footer{max-width:1180px;margin:0 auto 50px;padding:0 24px;color:#6b7180;font-size:12px}
+</style></head><body>
+<header>
+  <h1>Audio-Peak-Clips — Star-Stable-Stream</h1>
+  <div class="sub">Recording 15a8771d… · 12 Clips à ~20s an den lautesten Momenten · Mono-RMS-Analyse über 49 Min</div>
+</header>
+<div class="bar">
+  <span style="color:#8b919e;font-size:13px">Sortieren:</span>
+  <button id="bt" class="on" onclick="sortBy('t',this)">Zeitlich</button>
+  <button id="bd" onclick="sortBy('db',this)">Nach Lautstärke</button>
+</div>
+<div class="grid" id="g">
+<figure class="card" data-db="-24.7" data-t="24">
+  <div class="vidwrap"><video controls preload="metadata" src="clips/clip_01.mp4"></video></div>
+  <figcaption>
+    <div class="row"><span class="tc">00:24</span><span class="rank">#2 laut</span></div>
+    <div class="meter"><span style="width:100%"></span></div>
+    <div class="db">-24.7 dBFS · +16.6 dB ueber Grundpegel</div>
+    <p class="cap">Ich guck auf den Chat, Leute, ehrlich</p>
+  </figcaption>
+</figure>
+<figure class="card" data-db="-26.5" data-t="316">
+  <div class="vidwrap"><video controls preload="metadata" src="clips/clip_02.mp4"></video></div>
+  <figcaption>
+    <div class="row"><span class="tc">05:16</span><span class="rank">#8 laut</span></div>
+    <div class="meter"><span style="width:90%"></span></div>
+    <div class="db">-26.5 dBFS · +17.7 dB ueber Grundpegel</div>
+    <p class="cap">Wir nehmen seinen Homie. Hey, Cuxhaven</p>
+  </figcaption>
+</figure>
+<figure class="card" data-db="-26.0" data-t="405">
+  <div class="vidwrap"><video controls preload="metadata" src="clips/clip_03.mp4"></video></div>
+  <figcaption>
+    <div class="row"><span class="tc">06:45</span><span class="rank">#5 laut</span></div>
+    <div class="meter"><span style="width:93%"></span></div>
+    <div class="db">-26.0 dBFS · +18.8 dB ueber Grundpegel</div>
+    <p class="cap">Ich bin so happy... das ist so stark</p>
+  </figcaption>
+</figure>
+<figure class="card" data-db="-24.8" data-t="524">
+  <div class="vidwrap"><video controls preload="metadata" src="clips/clip_04.mp4"></video></div>
+  <figcaption>
+    <div class="row"><span class="tc">08:44</span><span class="rank">#3 laut</span></div>
+    <div class="meter"><span style="width:100%"></span></div>
+    <div class="db">-24.8 dBFS · +11.7 dB ueber Grundpegel</div>
+    <p class="cap">Egal was ich sage, es ist nur ne Theorie</p>
+  </figcaption>
+</figure>
+<figure class="card" data-db="-25.4" data-t="632">
+  <div class="vidwrap"><video controls preload="metadata" src="clips/clip_05.mp4"></video></div>
+  <figcaption>
+    <div class="row"><span class="tc">10:32</span><span class="rank">#4 laut</span></div>
+    <div class="meter"><span style="width:97%"></span></div>
+    <div class="db">-25.4 dBFS · +21.7 dB ueber Grundpegel</div>
+    <p class="cap">Oh, shit.</p>
+  </figcaption>
+</figure>
+<figure class="card" data-db="-27.4" data-t="856">
+  <div class="vidwrap"><video controls preload="metadata" src="clips/clip_06.mp4"></video></div>
+  <figcaption>
+    <div class="row"><span class="tc">14:16</span><span class="rank">#9 laut</span></div>
+    <div class="meter"><span style="width:84%"></span></div>
+    <div class="db">-27.4 dBFS · +17.1 dB ueber Grundpegel</div>
+    <p class="cap">Bei der Boom-Messe in Leipzig</p>
+  </figcaption>
+</figure>
+<figure class="card" data-db="-26.2" data-t="897">
+  <div class="vidwrap"><video controls preload="metadata" src="clips/clip_07.mp4"></video></div>
+  <figcaption>
+    <div class="row"><span class="tc">14:57</span><span class="rank">#6 laut</span></div>
+    <div class="meter"><span style="width:92%"></span></div>
+    <div class="db">-26.2 dBFS · +17.6 dB ueber Grundpegel</div>
+    <p class="cap">Woah, woah, woah... Shit</p>
+  </figcaption>
+</figure>
+<figure class="card" data-db="-34.4" data-t="1584">
+  <div class="vidwrap"><video controls preload="metadata" src="clips/clip_08.mp4"></video></div>
+  <figcaption>
+    <div class="row"><span class="tc">26:24</span><span class="rank">#11 laut</span></div>
+    <div class="meter"><span style="width:37%"></span></div>
+    <div class="db">-34.4 dBFS · +27.8 dB ueber Grundpegel</div>
+    <p class="cap">Safe, safe, safe. Ich bin noch live</p>
+  </figcaption>
+</figure>
+<figure class="card" data-db="-29.4" data-t="1686">
+  <div class="vidwrap"><video controls preload="metadata" src="clips/clip_09.mp4"></video></div>
+  <figcaption>
+    <div class="row"><span class="tc">28:06</span><span class="rank">#10 laut</span></div>
+    <div class="meter"><span style="width:71%"></span></div>
+    <div class="db">-29.4 dBFS · +20.0 dB ueber Grundpegel</div>
+    <p class="cap">Da hinten ist einer. Warte, warte</p>
+  </figcaption>
+</figure>
+<figure class="card" data-db="-17.5" data-t="2262">
+  <div class="vidwrap"><video controls preload="metadata" src="clips/clip_10.mp4"></video></div>
+  <figcaption>
+    <div class="row"><span class="tc">37:42</span><span class="rank">#1 laut</span></div>
+    <div class="meter"><span style="width:100%"></span></div>
+    <div class="db">-17.5 dBFS · +21.4 dB ueber Grundpegel <span class="top">lauteste Stelle</span></div>
+    <p class="cap">Oh mein Gott... das muss ich taktischer angehen</p>
+  </figcaption>
+</figure>
+<figure class="card" data-db="-34.7" data-t="2468">
+  <div class="vidwrap"><video controls preload="metadata" src="clips/clip_11.mp4"></video></div>
+  <figcaption>
+    <div class="row"><span class="tc">41:08</span><span class="rank">#12 laut</span></div>
+    <div class="meter"><span style="width:35%"></span></div>
+    <div class="db">-34.7 dBFS · +28.1 dB ueber Grundpegel</div>
+    <p class="cap">Boese Zungen wuerden behaupten...</p>
+  </figcaption>
+</figure>
+<figure class="card" data-db="-26.3" data-t="2602">
+  <div class="vidwrap"><video controls preload="metadata" src="clips/clip_12.mp4"></video></div>
+  <figcaption>
+    <div class="row"><span class="tc">43:22</span><span class="rank">#7 laut</span></div>
+    <div class="meter"><span style="width:91%"></span></div>
+    <div class="db">-26.3 dBFS · +25.5 dB ueber Grundpegel</div>
+    <p class="cap">Ey, fuck, die Ausruestung darf nicht kaputt gehen. Chill</p>
+  </figcaption>
+</figure>
+</div>
+<footer>Erzeugt aus den HLS-Quellsegmenten · Score = absoluter Pegel + Anstieg über 30s-Grundpegel · Clips = Peak −8s … +12s</footer>
+<script>
+const g=document.getElementById('g');
+const cards=[...g.children];
+function sortBy(k,btn){
+  document.querySelectorAll('.bar button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+  const s=[...cards].sort((a,b)=> k==='t' ? (+a.dataset.t)-(+b.dataset.t) : (parseFloat(b.dataset.db))-(parseFloat(a.dataset.db)));
+  s.forEach(c=>g.appendChild(c));
+}
+</script>
+</body></html>

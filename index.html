@@ -1,158 +1,174 @@
 <!doctype html><html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Audio-Peak-Clips · 15a8771d</title>
+<title>Audio + Chat Clips · 15a8771d</title>
 <style>
-:root{color-scheme:dark}
-*{box-sizing:border-box}
+:root{color-scheme:dark} *{box-sizing:border-box}
 body{margin:0;background:#0f1115;color:#e7e9ee;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 header{padding:28px 24px 8px;max-width:1180px;margin:0 auto}
-h1{font-size:21px;font-weight:600;margin:0 0 4px}
-.sub{color:#9aa0ad;font-size:14px}
-.bar{max-width:1180px;margin:14px auto 0;padding:0 24px;display:flex;gap:8px;align-items:center}
+h1{font-size:21px;font-weight:600;margin:0 0 4px} .sub{color:#9aa0ad;font-size:14px}
+.bar{max-width:1180px;margin:14px auto 0;padding:0 24px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .bar button{background:#1b1e26;border:1px solid #2c303b;color:#cdd2dc;padding:7px 13px;border-radius:8px;cursor:pointer;font-size:13px}
 .bar button.on{background:#2a64c4;border-color:#2a64c4;color:#fff}
 .grid{max-width:1180px;margin:18px auto 60px;padding:0 24px;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
 .card{margin:0;background:#161922;border:1px solid #242833;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
-.vidwrap{background:#000;aspect-ratio:16/9}
-video{width:100%;height:100%;display:block;background:#000}
+.vidwrap{background:#000;aspect-ratio:16/9} video{width:100%;height:100%;display:block;background:#000}
 figcaption{padding:12px 14px 14px}
-.row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
 .tc{font-weight:600;font-variant-numeric:tabular-nums;font-size:16px}
-.rank{font-size:12px;color:#9aa0ad;background:#1f2330;padding:3px 8px;border-radius:20px}
-.meter{height:6px;background:#23272f;border-radius:4px;overflow:hidden}
-.meter span{display:block;height:100%;background:linear-gradient(90deg,#3a7bd5,#e24b4a)}
+.badges{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.rank,.badge{font-size:11px;color:#9aa0ad;background:#1f2330;padding:3px 7px;border-radius:20px;white-space:nowrap}
+.badge.chat{color:#7fb2ff} .badge.gift{color:#ff9ad1}
+.meter{height:6px;background:#23272f;border-radius:4px;overflow:hidden} .meter span{display:block;height:100%;background:linear-gradient(90deg,#3a7bd5,#e24b4a)}
 .db{font-size:12px;color:#8b919e;margin:7px 0 6px;font-variant-numeric:tabular-nums}
-.top{color:#e24b4a;font-weight:600}
-.cap{margin:0;font-size:14px;color:#d4d8e0}
-footer{max-width:1180px;margin:0 auto 50px;padding:0 24px;color:#6b7180;font-size:12px}
+.top{color:#e24b4a;font-weight:600} .hot{color:#ffb02e;font-weight:600;margin-left:6px}
+.cap{margin:0 0 8px;font-size:14px;color:#d4d8e0}
+.chat{font-size:13px} .chat summary{cursor:pointer;color:#8b919e;font-size:12px;user-select:none}
+.cmwrap{margin-top:8px;max-height:150px;overflow-y:auto;border-top:1px solid #242833;padding-top:8px}
+.cm{padding:3px 0;color:#c7ccd6;font-size:13px;line-height:1.4} .cm.none{color:#5f6470;font-style:italic}
+.ca{color:#7fb2ff;font-weight:500}
+footer{max-width:1180px;margin:0 auto 50px;padding:0 24px;color:#6b7180;font-size:12px;line-height:1.7}
 </style></head><body>
 <header>
-  <h1>Audio-Peak-Clips — Star-Stable-Stream</h1>
-  <div class="sub">Recording 15a8771d… · 12 Clips à ~20s an den lautesten Momenten · Mono-RMS-Analyse über 49 Min</div>
+  <h1>Clips — Audio-Peaks × Chat</h1>
+  <div class="sub">akimbraindead · Recording 15a8771d… · 12 Clips · Audio-Lautstärke + 278 Chat-Nachrichten kombiniert</div>
 </header>
-<div class="bar">
-  <span style="color:#8b919e;font-size:13px">Sortieren:</span>
-  <button id="bt" class="on" onclick="sortBy('t',this)">Zeitlich</button>
-  <button id="bd" onclick="sortBy('db',this)">Nach Lautstärke</button>
+<div class="bar"><span style="color:#8b919e;font-size:13px">Sortieren:</span>
+  <button class="on" onclick="srt('combo',this)">Kombiniert (Audio+Chat)</button>
+  <button onclick="srt('t',this)">Zeitlich</button>
+  <button onclick="srt('db',this)">Nach Lautstärke</button>
 </div>
 <div class="grid" id="g">
-<figure class="card" data-db="-24.7" data-t="24">
+<figure class="card" data-db="-24.7" data-t="24" data-combo="31.6">
   <div class="vidwrap"><video controls preload="metadata" src="clips/clip_01.mp4"></video></div>
   <figcaption>
-    <div class="row"><span class="tc">00:24</span><span class="rank">#2 laut</span></div>
+    <div class="row"><span class="tc">00:24</span><span class="badges"><span class="rank">#2 laut</span><span class="badge chat">💬 6</span></span></div>
     <div class="meter"><span style="width:100%"></span></div>
-    <div class="db">-24.7 dBFS · +16.6 dB ueber Grundpegel</div>
+    <div class="db">-24.7 dBFS · +16.6 dB · combo 31.6<span class="hot">🔥 Chat-Spike</span></div>
     <p class="cap">Ich guck auf den Chat, Leute, ehrlich</p>
+    <details class="chat"><summary>Chat (6)</summary><div class="cmwrap"><div class="cm"><span class="ca">asuracay</span> AHAHAHAHA</div><div class="cm"><span class="ca">mxrlon_kd</span> Ich bin der höchste, Ruhe jetzt</div><div class="cm"><span class="ca">got.braavos</span> haha</div><div class="cm"><span class="ca">just...kimi</span> Dehnübungen privat Kurs auf gamescom?</div><div class="cm"><span class="ca">misterbooo_</span> @Kimi ᖭི༏ᖫྀ asooo ja das wird dieses Jahr ein wildes treffen😂</div><div class="cm"><span class="ca">asuracay</span> Mod Krabbelgruppen Rang</div></div></details>
   </figcaption>
 </figure>
-<figure class="card" data-db="-26.5" data-t="316">
+<figure class="card" data-db="-26.5" data-t="316" data-combo="30.2">
   <div class="vidwrap"><video controls preload="metadata" src="clips/clip_02.mp4"></video></div>
   <figcaption>
-    <div class="row"><span class="tc">05:16</span><span class="rank">#8 laut</span></div>
+    <div class="row"><span class="tc">05:16</span><span class="badges"><span class="rank">#8 laut</span><span class="badge chat">💬 5</span></span></div>
     <div class="meter"><span style="width:90%"></span></div>
-    <div class="db">-26.5 dBFS · +17.7 dB ueber Grundpegel</div>
+    <div class="db">-26.5 dBFS · +17.7 dB · combo 30.2<span class="hot">🔥 Chat-Spike</span></div>
     <p class="cap">Wir nehmen seinen Homie. Hey, Cuxhaven</p>
+    <details class="chat"><summary>Chat (5)</summary><div class="cmwrap"><div class="cm"><span class="ca">missesbooo_</span> Hab noch mehr fragen😭</div><div class="cm"><span class="ca">asuracay</span> @Emrahdertikoker1 ISSO mache doppelt mit</div><div class="cm"><span class="ca">missesbooo_</span> @Chrisura naaaaa</div><div class="cm"><span class="ca">misterbooo_</span> Junge die war so crazy gut</div><div class="cm"><span class="ca">maissa.prvt</span> Gut und dir</div></div></details>
   </figcaption>
 </figure>
-<figure class="card" data-db="-26.0" data-t="405">
+<figure class="card" data-db="-26.0" data-t="405" data-combo="28.8">
   <div class="vidwrap"><video controls preload="metadata" src="clips/clip_03.mp4"></video></div>
   <figcaption>
-    <div class="row"><span class="tc">06:45</span><span class="rank">#5 laut</span></div>
+    <div class="row"><span class="tc">06:45</span><span class="badges"><span class="rank">#5 laut</span><span class="badge chat">💬 4</span></span></div>
     <div class="meter"><span style="width:93%"></span></div>
-    <div class="db">-26.0 dBFS · +18.8 dB ueber Grundpegel</div>
+    <div class="db">-26.0 dBFS · +18.8 dB · combo 28.8<span class="hot">🔥 Chat-Spike</span></div>
     <p class="cap">Ich bin so happy... das ist so stark</p>
+    <details class="chat"><summary>Chat (4)</summary><div class="cmwrap"><div class="cm"><span class="ca">tikok_emrah</span> @Chrisura ich mach das auch mit him ein. 3</div><div class="cm"><span class="ca">missesbooo_</span> @Nøva wer will kein Geld for free</div><div class="cm"><span class="ca">tikok_emrah</span> @Chrisura oder 4</div><div class="cm"><span class="ca">asuracay</span> @Nøva RL ?</div></div></details>
   </figcaption>
 </figure>
-<figure class="card" data-db="-24.8" data-t="524">
+<figure class="card" data-db="-24.8" data-t="524" data-combo="26.7">
   <div class="vidwrap"><video controls preload="metadata" src="clips/clip_04.mp4"></video></div>
   <figcaption>
-    <div class="row"><span class="tc">08:44</span><span class="rank">#3 laut</span></div>
+    <div class="row"><span class="tc">08:44</span><span class="badges"><span class="rank">#3 laut</span><span class="badge chat">💬 6</span></span></div>
     <div class="meter"><span style="width:100%"></span></div>
-    <div class="db">-24.8 dBFS · +11.7 dB ueber Grundpegel</div>
+    <div class="db">-24.8 dBFS · +11.7 dB · combo 26.7<span class="hot">🔥 Chat-Spike</span></div>
     <p class="cap">Egal was ich sage, es ist nur ne Theorie</p>
+    <details class="chat"><summary>Chat (6)</summary><div class="cmwrap"><div class="cm"><span class="ca">christophdiehm710</span> guten Abend</div><div class="cm"><span class="ca">tikok_emrah</span> @Chrisura ja 🤣</div><div class="cm"><span class="ca">asuracay</span> @Christoph Diehm710 Moin moin 🥳</div><div class="cm"><span class="ca">minnie_mouse1998</span> @Chrisura danke</div><div class="cm"><span class="ca">just...kimi</span> hat irgendwer anders auch noch so ein grundhass auf Owen von tlou? ich weiß nicht mal wieso</div><div class="cm"><span class="ca">yasin_rs6</span> Ich mach gerade wettren mit dir</div></div></details>
   </figcaption>
 </figure>
-<figure class="card" data-db="-25.4" data-t="632">
+<figure class="card" data-db="-25.4" data-t="632" data-combo="21.7">
   <div class="vidwrap"><video controls preload="metadata" src="clips/clip_05.mp4"></video></div>
   <figcaption>
-    <div class="row"><span class="tc">10:32</span><span class="rank">#4 laut</span></div>
+    <div class="row"><span class="tc">10:32</span><span class="badges"><span class="rank">#4 laut</span><span class="badge chat">💬 0</span></span></div>
     <div class="meter"><span style="width:97%"></span></div>
-    <div class="db">-25.4 dBFS · +21.7 dB ueber Grundpegel</div>
+    <div class="db">-25.4 dBFS · +21.7 dB · combo 21.7</div>
     <p class="cap">Oh, shit.</p>
+    <details class="chat"><summary>Chat (0)</summary><div class="cmwrap"><div class="cm none">— kein Chat in diesem Fenster</div></div></details>
   </figcaption>
 </figure>
-<figure class="card" data-db="-27.4" data-t="856">
+<figure class="card" data-db="-27.4" data-t="856" data-combo="24.6">
   <div class="vidwrap"><video controls preload="metadata" src="clips/clip_06.mp4"></video></div>
   <figcaption>
-    <div class="row"><span class="tc">14:16</span><span class="rank">#9 laut</span></div>
+    <div class="row"><span class="tc">14:16</span><span class="badges"><span class="rank">#9 laut</span><span class="badge chat">💬 3</span></span></div>
     <div class="meter"><span style="width:84%"></span></div>
-    <div class="db">-27.4 dBFS · +17.1 dB ueber Grundpegel</div>
+    <div class="db">-27.4 dBFS · +17.1 dB · combo 24.6</div>
     <p class="cap">Bei der Boom-Messe in Leipzig</p>
+    <details class="chat"><summary>Chat (3)</summary><div class="cmwrap"><div class="cm"><span class="ca">missesbooo_</span> @Chrisura WAS BIN ICH LESEND</div><div class="cm"><span class="ca">mxrlon_kd</span> WASSS</div><div class="cm"><span class="ca">tikok_emrah</span> sag das das auch</div></div></details>
   </figcaption>
 </figure>
-<figure class="card" data-db="-26.2" data-t="897">
+<figure class="card" data-db="-26.2" data-t="897" data-combo="22.6">
   <div class="vidwrap"><video controls preload="metadata" src="clips/clip_07.mp4"></video></div>
   <figcaption>
-    <div class="row"><span class="tc">14:57</span><span class="rank">#6 laut</span></div>
+    <div class="row"><span class="tc">14:57</span><span class="badges"><span class="rank">#6 laut</span><span class="badge chat">💬 2</span></span></div>
     <div class="meter"><span style="width:92%"></span></div>
-    <div class="db">-26.2 dBFS · +17.6 dB ueber Grundpegel</div>
+    <div class="db">-26.2 dBFS · +17.6 dB · combo 22.6</div>
     <p class="cap">Woah, woah, woah... Shit</p>
+    <details class="chat"><summary>Chat (2)</summary><div class="cmwrap"><div class="cm"><span class="ca">missesbooo_</span> @VioLucky &amp; die Tiere ♥️🪷☸️ helloo❤️😚</div><div class="cm"><span class="ca">tikok_emrah</span> @Marlon 🥶🧊 🤣</div></div></details>
   </figcaption>
 </figure>
-<figure class="card" data-db="-34.4" data-t="1584">
+<figure class="card" data-db="-34.4" data-t="1584" data-combo="32.8">
   <div class="vidwrap"><video controls preload="metadata" src="clips/clip_08.mp4"></video></div>
   <figcaption>
-    <div class="row"><span class="tc">26:24</span><span class="rank">#11 laut</span></div>
+    <div class="row"><span class="tc">26:24</span><span class="badges"><span class="rank">#11 laut</span><span class="badge chat">💬 2</span></span></div>
     <div class="meter"><span style="width:37%"></span></div>
-    <div class="db">-34.4 dBFS · +27.8 dB ueber Grundpegel</div>
+    <div class="db">-34.4 dBFS · +27.8 dB · combo 32.8</div>
     <p class="cap">Safe, safe, safe. Ich bin noch live</p>
+    <details class="chat"><summary>Chat (2)</summary><div class="cmwrap"><div class="cm"><span class="ca">sudani664</span> Was spielst du</div><div class="cm"><span class="ca">tikok_emrah</span> @missesbooo_  ྀི hab nur Krankheit</div></div></details>
   </figcaption>
 </figure>
-<figure class="card" data-db="-29.4" data-t="1686">
+<figure class="card" data-db="-29.4" data-t="1686" data-combo="22.5">
   <div class="vidwrap"><video controls preload="metadata" src="clips/clip_09.mp4"></video></div>
   <figcaption>
-    <div class="row"><span class="tc">28:06</span><span class="rank">#10 laut</span></div>
+    <div class="row"><span class="tc">28:06</span><span class="badges"><span class="rank">#10 laut</span><span class="badge chat">💬 1</span></span></div>
     <div class="meter"><span style="width:71%"></span></div>
-    <div class="db">-29.4 dBFS · +20.0 dB ueber Grundpegel</div>
+    <div class="db">-29.4 dBFS · +20.0 dB · combo 22.5</div>
     <p class="cap">Da hinten ist einer. Warte, warte</p>
+    <details class="chat"><summary>Chat (1)</summary><div class="cmwrap"><div class="cm"><span class="ca">asuracay</span> @RWE ♥️🤍 Servus bitte kein Spamm, &amp; aktuell nicht</div></div></details>
   </figcaption>
 </figure>
-<figure class="card" data-db="-17.5" data-t="2262">
+<figure class="card" data-db="-17.5" data-t="2262" data-combo="23.9">
   <div class="vidwrap"><video controls preload="metadata" src="clips/clip_10.mp4"></video></div>
   <figcaption>
-    <div class="row"><span class="tc">37:42</span><span class="rank">#1 laut</span></div>
+    <div class="row"><span class="tc">37:42</span><span class="badges"><span class="rank">#1 laut</span><span class="badge chat">💬 1</span></span></div>
     <div class="meter"><span style="width:100%"></span></div>
-    <div class="db">-17.5 dBFS · +21.4 dB ueber Grundpegel <span class="top">lauteste Stelle</span></div>
+    <div class="db">-17.5 dBFS · +21.4 dB <span class="top">lauteste Stelle</span> · combo 23.9</div>
     <p class="cap">Oh mein Gott... das muss ich taktischer angehen</p>
+    <details class="chat"><summary>Chat (1)</summary><div class="cmwrap"><div class="cm"><span class="ca">unbekannt4362</span> W</div></div></details>
   </figcaption>
 </figure>
-<figure class="card" data-db="-34.7" data-t="2468">
+<figure class="card" data-db="-34.7" data-t="2468" data-combo="30.6">
   <div class="vidwrap"><video controls preload="metadata" src="clips/clip_11.mp4"></video></div>
   <figcaption>
-    <div class="row"><span class="tc">41:08</span><span class="rank">#12 laut</span></div>
+    <div class="row"><span class="tc">41:08</span><span class="badges"><span class="rank">#12 laut</span><span class="badge chat">💬 1</span></span></div>
     <div class="meter"><span style="width:35%"></span></div>
-    <div class="db">-34.7 dBFS · +28.1 dB ueber Grundpegel</div>
+    <div class="db">-34.7 dBFS · +28.1 dB · combo 30.6</div>
     <p class="cap">Boese Zungen wuerden behaupten...</p>
+    <details class="chat"><summary>Chat (1)</summary><div class="cmwrap"><div class="cm"><span class="ca">unbekannt4362</span> Du musst mich nicht tazk nennen heiße antonio aber kannst mich auch anders nennen</div></div></details>
   </figcaption>
 </figure>
-<figure class="card" data-db="-26.3" data-t="2602">
+<figure class="card" data-db="-26.3" data-t="2602" data-combo="30.5">
   <div class="vidwrap"><video controls preload="metadata" src="clips/clip_12.mp4"></video></div>
   <figcaption>
-    <div class="row"><span class="tc">43:22</span><span class="rank">#7 laut</span></div>
+    <div class="row"><span class="tc">43:22</span><span class="badges"><span class="rank">#7 laut</span><span class="badge chat">💬 2</span></span></div>
     <div class="meter"><span style="width:91%"></span></div>
-    <div class="db">-26.3 dBFS · +25.5 dB ueber Grundpegel</div>
+    <div class="db">-26.3 dBFS · +25.5 dB · combo 30.5</div>
     <p class="cap">Ey, fuck, die Ausruestung darf nicht kaputt gehen. Chill</p>
+    <details class="chat"><summary>Chat (2)</summary><div class="cmwrap"><div class="cm"><span class="ca">tikok_emrah</span> akım man kann auch bei Watch dogs2 online spielen</div><div class="cm"><span class="ca">achi_mehmet</span> Du hast den verletzt aber komischerweise fahrt er dir hinterher</div></div></details>
   </figcaption>
 </figure>
 </div>
-<footer>Erzeugt aus den HLS-Quellsegmenten · Score = absoluter Pegel + Anstieg über 30s-Grundpegel · Clips = Peak −8s … +12s</footer>
+<footer>
+Audio = RMS-Lautstärke-Peaks (49 Min). Chat = 278 Zuschauer-Nachrichten, zeitlich ausgerichtet (validiert: Chat-Spikes treffen Audio-Peaks bei 0:24/5:16/6:45/8:44/14:16).<br>
+combo = Audio-Anstieg(dB) + Chat×2,5 + Gift×6. 🔥 = Chat ≥1,8× Normalrate. Clip-Fenster = Peak −8s … +12s.<br>
+Hinweis: rein chat-getriebene Momente (z.B. 01:00, 02:30, 19:30) sind hier nicht als Clip geschnitten — nur die Audio-Peaks.
+</footer>
 <script>
-const g=document.getElementById('g');
-const cards=[...g.children];
-function sortBy(k,btn){
-  document.querySelectorAll('.bar button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
-  const s=[...cards].sort((a,b)=> k==='t' ? (+a.dataset.t)-(+b.dataset.t) : (parseFloat(b.dataset.db))-(parseFloat(a.dataset.db)));
-  s.forEach(c=>g.appendChild(c));
-}
+const g=document.getElementById('g'); const cards=[...g.children];
+function srt(k,btn){document.querySelectorAll('.bar button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+ const s=[...cards].sort((a,b)=> k==='t' ? (+a.dataset.t)-(+b.dataset.t) : (parseFloat(b.dataset[k]))-(parseFloat(a.dataset[k])));
+ s.forEach(c=>g.appendChild(c));}
+srt('combo',document.querySelector('.bar button'));
 </script>
 </body></html>
